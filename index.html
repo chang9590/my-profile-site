@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>김민준 | 프로필</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f0f0f;
+      color: #e5e5e5;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(15, 15, 15, 0.85);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 48px;
+      z-index: 100;
+      border-bottom: 1px solid #222;
+    }
+
+    nav .logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.05em;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 32px;
+    }
+
+    nav ul a {
+      text-decoration: none;
+      color: #aaa;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover {
+      color: #fff;
+    }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 24px 40px;
+    }
+
+    .hero-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #444;
+      box-shadow: 0 0 40px rgba(99, 102, 241, 0.3);
+    }
+
+    .hero-inner h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .hero-inner .role {
+      font-size: 1.1rem;
+      color: #818cf8;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-inner p {
+      max-width: 480px;
+      color: #999;
+      font-size: 1rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: 10px 28px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    .btn-primary {
+      background: #6366f1;
+      color: #fff;
+      border: none;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #e5e5e5;
+      border: 1px solid #444;
+    }
+
+    /* ── SECTION COMMON ── */
+    section {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+
+    section h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 40px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #222;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .about-grid img {
+      width: 100%;
+      border-radius: 12px;
+      object-fit: cover;
+      max-height: 280px;
+      filter: grayscale(20%);
+    }
+
+    .about-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+      color: #aaa;
+    }
+
+    .about-text strong {
+      color: #fff;
+    }
+
+    /* ── SKILLS ── */
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .skill-tag {
+      background: #1a1a2e;
+      border: 1px solid #2d2d5a;
+      color: #818cf8;
+      padding: 6px 18px;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #161616;
+      border: 1px solid #222;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #6366f1;
+    }
+
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    .card-body h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .card-body p {
+      font-size: 0.85rem;
+      color: #888;
+    }
+
+    /* ── CONTACT ── */
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      background: #161616;
+      border: 1px solid #222;
+      border-radius: 10px;
+      padding: 14px 24px;
+      color: #ccc;
+      font-size: 0.95rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .contact-link:hover {
+      border-color: #6366f1;
+      color: #fff;
+    }
+
+    .contact-link .icon {
+      font-size: 1.2rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 32px;
+      color: #555;
+      font-size: 0.8rem;
+      border-top: 1px solid #1a1a1a;
+    }
+
+    /* ── SCROLL FADE ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      nav { padding: 14px 20px; }
+      nav ul { gap: 18px; }
+      .hero-inner h1 { font-size: 2rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-grid img { max-height: 200px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <span class="logo">MJ.</span>
+    <ul>
+      <li><a href="#about">소개</a></li>
+      <li><a href="#skills">스킬</a></li>
+      <li><a href="#projects">프로젝트</a></li>
+      <li><a href="#contact">연락</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-inner">
+      <img
+        class="avatar"
+        src="https://i.pravatar.cc/280?img=12"
+        alt="프로필 사진"
+      />
+      <h1>김민준</h1>
+      <span class="role">Frontend Developer &amp; UI Designer</span>
+      <p>깔끔한 인터페이스와 부드러운 경험을 만드는 것을 좋아합니다. 서울에서 커피 한 잔과 함께 코딩 중.</p>
+      <div class="btn-group">
+        <a href="#projects" class="btn btn-primary">프로젝트 보기</a>
+        <a href="#contact" class="btn btn-outline">연락하기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>소개</h2>
+    <div class="about-grid fade-in">
+      <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=80" alt="코딩 사진" />
+      <div class="about-text">
+        <p><strong>안녕하세요!</strong> 저는 4년차 프론트엔드 개발자 김민준입니다.</p>
+        <p>사용자 경험을 최우선으로 생각하며, 픽셀 하나하나에 신경 쓰는 개발을 추구합니다.</p>
+        <p>현재 <strong>스타트업</strong>에서 웹 서비스를 만들고 있으며, 사이드 프로젝트로 오픈소스 활동도 즐기고 있습니다.</p>
+        <p>📍 서울, 대한민국 &nbsp;·&nbsp; 🎓 컴퓨터공학 학사</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <h2>스킬</h2>
+    <div class="skills-list fade-in">
+      <span class="skill-tag">HTML / CSS</span>
+      <span class="skill-tag">JavaScript</span>
+      <span class="skill-tag">TypeScript</span>
+      <span class="skill-tag">React</span>
+      <span class="skill-tag">Next.js</span>
+      <span class="skill-tag">Tailwind CSS</span>
+      <span class="skill-tag">Figma</span>
+      <span class="skill-tag">Node.js</span>
+      <span class="skill-tag">Git / GitHub</span>
+      <span class="skill-tag">REST API</span>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2>프로젝트</h2>
+    <div class="projects-grid">
+      <div class="card fade-in">
+        <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=600&q=80" alt="쇼핑몰" />
+        <div class="card-body">
+          <h3>ShopFlow</h3>
+          <p>React + TypeScript로 만든 이커머스 플랫폼. 장바구니, 결제 UI 구현.</p>
+        </div>
+      </div>
+      <div class="card fade-in">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80" alt="대시보드" />
+        <div class="card-body">
+          <h3>DataViz Dashboard</h3>
+          <p>실시간 데이터 시각화 대시보드. Chart.js와 WebSocket 사용.</p>
+        </div>
+      </div>
+      <div class="card fade-in">
+        <img src="https://images.unsplash.com/photo-1526498460520-4c246339dccb?w=600&q=80" alt="모바일 앱" />
+        <div class="card-body">
+          <h3>TaskMate</h3>
+          <p>개인 할 일 관리 PWA. 오프라인 지원 및 푸시 알림 기능 포함.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>연락</h2>
+    <div class="contact-links fade-in">
+      <a href="mailto:minjun@example.com" class="contact-link">
+        <span class="icon">✉️</span> minjun@example.com
+      </a>
+      <a href="#" class="contact-link">
+        <span class="icon">🐙</span> github.com/minjun-dev
+      </a>
+      <a href="#" class="contact-link">
+        <span class="icon">💼</span> linkedin.com/in/minjun
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2026 김민준 · 직접 만든 사이트입니다.
+  </footer>
+
+  <script>
+    // 스크롤 페이드 인
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      }),
+      { threshold: 0.15 }
+    );
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // 부드러운 스크롤
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
